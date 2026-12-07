@@ -1,8 +1,8 @@
-# MistWarp editor
+# JakeWarp editor
 
-This repository is the browser app behind [mistwarp.org](https://mistwarp.org/): the editor, the project player, and the community site. It is a fork of [TurboWarp](https://github.com/TurboWarp/scratch-gui), which is based on Scratch GUI.
+This repository is the browser app behind [JakeWarp.org](https://warp.hijake.xyz/): the editor, the project player, and the community site. It is a fork of [MistWarp](https://github.com/MistWarp/scratch-gui) which in itself is a fork of [TurboWarp](https://github.com/TurboWarp/scratch-gui), which is based on Scratch GUI.
 
-Contributor docs, including the code style rules and how the other MistWarp packages fit together, are at [mistwarp.org/docs/contributing](https://mistwarp.org/docs/contributing/overview/). [CONTRIBUTING.md](CONTRIBUTING.md) is the short version for this repository, and [docs/conventions.md](docs/conventions.md) explains how editor and community code differ.
+Contributor docs, including the code style rules and how the other JakeWarp packages fit together, are at [JakeWarp.org/docs/contributing](https://JakeWarp.org/docs/contributing/overview/). [CONTRIBUTING.md](CONTRIBUTING.md) is the short version for this repository, and [docs/conventions.md](docs/conventions.md) explains how editor and community code differ.
 
 ## Requirements
 
@@ -13,16 +13,16 @@ Contributor docs, including the code style rules and how the other MistWarp pack
 ## Get started
 
 ```sh
-git clone https://github.com/MistWarp/scratch-gui.git
+git clone https://github.com/JakeWarp/scratch-gui.git
 cd scratch-gui
 pnpm install
 cp .env.example .env
 pnpm start
 ```
 
-With the `.env` from `.env.example`, `MW_COMMUNITY=true` turns on the community site:
+With the `.env` from `.env.example`, `JW_COMMUNITY=true` turns on the community site:
 
-- <http://localhost:8601/> is the community site. It talks to the live API at `api.mistwarp.org`, or to the server in `MW_API_BASE`.
+- <http://localhost:8601/> is the community site. It talks to the live API at `api.JakeWarp.org`, or to the server in `JW_API_BASE`.
 - <http://localhost:8601/editor> is the editor.
 
 Without `.env`, <http://localhost:8601/> is the editor and the community pages are left out.
@@ -46,7 +46,7 @@ pnpm run preview
 
 These scripts pass flags to `scripts/build.mjs` instead of setting environment variables, so they work on Windows too: `--entry=<page>`, `--community`, `--no-community`, `--stats`, `--library` and `--site-only`.
 
-Production runs on Cloudflare Pages, which builds `develop` with `MW_COMMUNITY=true`, updates the engine forks to their latest `develop`, and adds the docs site under `/docs`. Its build command is `node scripts/cloudflare-build.mjs`. That script installs once with the forks already updated and skips their build scripts, since the site compiles the forks from source, then fetches the micro:bit HEX file with `pnpm run setup:microbit`. It downloads `/docs` from the archive that the MistWarp/docs deployment publishes, and builds the docs from source only when that archive is behind docs `master`.
+Production runs on Cloudflare Pages, which builds `develop` with `JW_COMMUNITY=true`, updates the engine forks to their latest `develop`, and adds the docs site under `/docs`. Its build command is `node scripts/cloudflare-build.mjs`. That script installs once with the forks already updated and skips their build scripts, since the site compiles the forks from source, then fetches the micro:bit HEX file with `pnpm run setup:microbit`. It downloads `/docs` from the archive that the JakeWarp/docs deployment publishes, and builds the docs from source only when that archive is behind docs `master`.
 
 ## Check your changes
 
@@ -78,11 +78,11 @@ Also run these when they apply:
 
 ## Work on the engine packages
 
-The editor depends on MistWarp forks of `scratch-vm`, `scratch-blocks`, `scratch-render`, `scratch-paint`, and `scratch-audio`, pinned to commits in `package.json`. To change one, clone it next to `scratch-gui` and link it:
+The editor depends on JakeWarp forks of `scratch-vm`, `scratch-blocks`, `scratch-render`, `scratch-paint`, and `scratch-audio`, pinned to commits in `package.json`. To change one, clone it next to `scratch-gui` and link it:
 
 ```sh
 cd ..
-git clone https://github.com/MistWarp/scratch-vm.git
+git clone https://github.com/JakeWarp/scratch-vm.git
 cd scratch-gui
 pnpm run link
 ```
@@ -101,22 +101,22 @@ Set these in `.env` or in the shell.
 
 | Variable | Effect |
 | --- | --- |
-| `MW_COMMUNITY` | `true` adds the community site and makes it the home page. |
+| `JW_COMMUNITY` | `true` adds the community site and makes it the home page. |
 | `PORT` | Port for `pnpm start` and `pnpm run preview`. Defaults to 8601. |
 | `ROOT` | Base URL of the site. Must end in `/`. Defaults to `/`. |
 | `BUILD_DIR` | Output directory for site builds. Defaults to `build`. |
 | `ONLY_ENTRY` | Builds one page: `editor`, `community`, `player`, `fullscreen`, `embed`, `addon-settings`, or `credits`. |
 | `SOURCEMAP` | `true` writes source maps. |
-| `MW_BUILD_DOCS` | Clones and builds MistWarp/docs into `/docs`. A built sibling `../docs/build` is copied in instead when it exists. |
-| `MW_PINNED_FORKS` | On Cloudflare Pages, keeps the fork pins from `package.json` instead of updating them. |
-| `MW_DOCS_ORIGIN` | Docs deployment that Cloudflare Pages builds download `/docs` from. Defaults to `https://docs.warp.mistium.com`. |
-| `MW_STATUS_URL` | Status service used by the community status page. Defaults to `https://status.warp.mistium.com`. |
-| `MW_API_BASE` | MistWarp API for the community site, project embeds and Rotur thumbnails. Defaults to `https://api.mistwarp.org/v1`. |
-| `MW_API_WS` | Realtime socket. Defaults to `MW_API_BASE` with `http` replaced by `ws`, plus `/ws`. |
-| `MW_WARPTHEME_API` | WarpTheme API for the theme gallery. Defaults to `https://warptheme.mistium.com/api`. |
+| `JW_BUILD_DOCS` | Clones and builds JakeWarp/docs into `/docs`. A built sibling `../docs/build` is copied in instead when it exists. |
+| `JW_PINNED_FORKS` | On Cloudflare Pages, keeps the fork pins from `package.json` instead of updating them. |
+| `JW_DOCS_ORIGIN` | Docs deployment that Cloudflare Pages builds download `/docs` from. Defaults to `https://docs.warp.mistium.com`. |
+| `JW_STATUS_URL` | Status service used by the community status page. Defaults to `https://status.warp.mistium.com`. |
+| `JW_API_BASE` | JakeWarp API for the community site, project embeds and Rotur thumbnails. Defaults to `https://api.JakeWarp.org/v1`. |
+| `JW_API_WS` | Realtime socket. Defaults to `JW_API_BASE` with `http` replaced by `ws`, plus `/ws`. |
+| `JW_WARPTHEME_API` | WarpTheme API for the theme gallery. Defaults to `https://warptheme.mistium.com/api`. |
 | `GOOGLE_FONTS_API_KEY` | Google Fonts API key for the theme font picker. |
 
-`ROUTING_STYLE`, `STATIC_PATH`, `EXTRA_META`, `ENABLE_SERVICE_WORKER`, `DEBUG`, `MW_BUILD_ID`, `MW_BUILD_TIME`, `MW_BUILD_STATS`, and `MW_DOCS_BUILD` are also read. `.env.example` lists every variable with its default.
+`ROUTING_STYLE`, `STATIC_PATH`, `EXTRA_META`, `ENABLE_SERVICE_WORKER`, `DEBUG`, `JW_BUILD_ID`, `JW_BUILD_TIME`, `JW_BUILD_STATS`, and `JW_DOCS_BUILD` are also read. `.env.example` lists every variable with its default.
 
 CI sets `CHROMEDRIVER_SKIP_DOWNLOAD=true` so that `pnpm install` skips the chromedriver download. Set it in your shell too if you never run `pnpm run test:integration`.
 
